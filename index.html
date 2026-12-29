@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MersalPrint — نظام إدارة المطبعة والطباعة الذكية</title>
+  <meta name="description" content="حمّل MersalPrint لنظام Windows — إدارة كاملة لمطبعتك: طباعة وتوجيه الطابعات، متابعة لحظية، مكتبة ومجلدات تلقائية، ومعاينة PDF ومحرر طبقات." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <meta property="og:title" content="MersalPrint — نظام إدارة المطبعة والطباعة الذكية" />
+  <meta property="og:description" content="حمّل البرنامج بضغطة واحدة واستلم كود التفعيل بعد التحويل." />
+  <meta property="og:image" content="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-sub: #334155;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-hover: #047857;
+      --success-soft: #ecfdf5;
+      --navy: #0b1220;
+      --radius: 18px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; box-shadow: var(--shadow-sm); }
+    .brand-name { font-size: 17px; font-weight: 900; line-height: 1.2; direction: ltr; }
+    .brand-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 700; color: var(--ink-sub); }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--primary-hover); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 0 64px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(5, 150, 105, 0.12), transparent 40%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.14); }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4.5vw, 50px);
+      line-height: 1.28;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    h1 span { color: var(--primary); }
+    .hero-text { margin: 0 0 26px; font-size: 16.5px; color: var(--ink-sub); max-width: 560px; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--success);
+      color: #fff;
+      padding: 15px 26px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 12px 26px rgba(5, 150, 105, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-download:hover { background: var(--success-hover); transform: translateY(-2px); box-shadow: 0 16px 32px rgba(5, 150, 105, 0.34); }
+    .btn-download svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-outline:hover { border-color: #bfdbfe; background: var(--primary-soft); color: var(--primary); }
+    .download-meta {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .download-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .download-meta b { color: var(--ink-sub); }
+
+    /* App mock */
+    .mock-wrap { position: relative; }
+    .mock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: rotate(-1deg);
+    }
+    .mock-top {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fbfdff;
+    }
+    .mock-dots { display: flex; gap: 6px; direction: ltr; }
+    .mock-dots i { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; display: block; }
+    .mock-title { font-size: 11.5px; font-weight: 800; color: var(--ink-sub); }
+    .mock-body { padding: 18px; display: grid; gap: 12px; }
+    .mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mock-kpi { border: 1px solid var(--border); border-radius: 12px; padding: 11px; background: #fbfdff; }
+    .mock-kpi small { display: block; font-size: 10px; color: var(--ink-muted); font-weight: 700; }
+    .mock-kpi strong { display: block; font-size: 17px; font-weight: 900; margin-top: 3px; }
+    .mock-kpi:nth-child(1) strong { color: var(--primary); }
+    .mock-kpi:nth-child(2) strong { color: var(--success); }
+    .mock-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .mock-line { height: 9px; border-radius: 99px; background: #eef2f8; margin-bottom: 8px; }
+    .mock-line.w60 { width: 60%; }
+    .mock-line.w80 { width: 80%; }
+    .mock-line.w40 { width: 40%; }
+    .mock-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--border); font-size: 11.5px; font-weight: 700; color: var(--ink-sub); }
+    .mock-row:first-of-type { border-top: 0; padding-top: 0; }
+    .badge { padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: #fffbeb; color: #d97706; }
+    .float-card {
+      position: absolute;
+      left: -18px;
+      bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+    .float-card .check { width: 24px; height: 24px; border-radius: 50%; background: var(--success); color: #fff; display: grid; place-items: center; font-size: 12px; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 38px; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); font-weight: 900; }
+    .section-head p { margin: 0; color: var(--ink-muted); font-size: 14.5px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .feature:hover { transform: translateY(-3px); border-color: #bfdbfe; box-shadow: var(--shadow-md); }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; margin-bottom: 14px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .feature-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .feature:nth-child(3n+2) .feature-icon { background: var(--success-soft); color: var(--success); }
+    .feature:nth-child(3n+3) .feature-icon { background: #fffbeb; color: #d97706; }
+    .feature h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 900; }
+    .feature p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+    /* Steps */
+    .steps-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { position: relative; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; background: #fbfdff; }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: var(--primary); color: #fff;
+      font-size: 14px; font-weight: 900; margin-bottom: 14px;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 16px; font-weight: 900; }
+    .step p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+    .step a.inline { color: var(--primary); font-weight: 800; }
+    .step a.inline:hover { text-decoration: underline; }
+
+    /* CTA */
+    .cta-card {
+      background: linear-gradient(135deg, #0b1220 0%, #172554 55%, #064e3b 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 46px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -10% auto auto;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.35), transparent 65%);
+    }
+    .cta-card > * { position: relative; }
+    .cta-card h2 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 32px); font-weight: 900; }
+    .cta-card p { margin: 0 auto 24px; max-width: 540px; color: #cbd5e1; font-size: 14.5px; }
+    .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-card .btn-outline { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: #fff; }
+    .cta-card .btn-outline:hover { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.36); }
+
+    footer { padding: 28px 0 38px; color: var(--ink-muted); font-size: 12.5px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .footer-inner a:hover { color: var(--primary); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .mock-wrap { max-width: 520px; margin: 0 auto; }
+      .float-card { left: 6px; }
+      .features, .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 0; }
+      section { padding: 48px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="icon.png" alt="MersalPrint" />
+        <div>
+          <div class="brand-name">MersalPrint</div>
+          <div class="brand-sub">إدارة المطبعة والطباعة الذكية</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#how">طريقة التفعيل</a>
+        <a href="#download">التحميل</a>
+      </nav>
+      <a class="nav-cta" href="#download">تحميل البرنامج</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="pill"><span class="dot"></span> متاح الآن لنظام Windows 10 / 11</div>
+          <h1>مطبعتك كلها في <span>برنامج واحد</span> أسرع وأدق</h1>
+          <p class="hero-text">
+            MersalPrint ينظّم الطلبات، يوجّه الملفات للطابعات المناسبة، يتابع النسخ المطبوعة لحظياً، ويحسب الإيرادات — مع مكتبة دائمة ومعاينة PDF ومحرر طبقات.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-download" id="downloadBtn" href="https://github.com/OmarMuhammmed/mersalprint-download/releases/latest/download/MersalPrint-Setup.exe">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              حمّل البرنامج مجاناً
+            </a>
+            <a class="btn-outline" href="https://github.com/OmarMuhammmed/mersalprint-download/releases" target="_blank" rel="noopener">كل الإصدارات</a>
+          </div>
+          <div class="download-meta">
+            <span>الإصدار: <b id="latestVersion">1.0.0</b></span>
+            <span>الحجم: <b id="latestSize">—</b></span>
+            <span>Windows 64-bit</span>
+            <span>تجربة مجانية 7 أيام</span>
+          </div>
+        </div>
+
+        <div class="mock-wrap">
+          <div class="mock">
+            <div class="mock-top">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <div class="mock-title">MersalPrint — لوحة الأداء</div>
+            </div>
+            <div class="mock-body">
+              <div class="mock-kpis">
+                <div class="mock-kpi"><small>أوراق اليوم</small><strong>1,240</strong></div>
+                <div class="mock-kpi"><small>إيراد اليوم</small><strong>356 ج</strong></div>
+                <div class="mock-kpi"><small>طلبات نشطة</small><strong>4</strong></div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-line w40"></div>
+                <div class="mock-row"><span>منيو مطعم — 3 نسخ</span><span class="badge badge-amber">جاري الطباعة</span></div>
+                <div class="mock-row"><span>ملزمة رياضيات — 25 نسخة</span><span class="badge badge-blue">في الانتظار</span></div>
+                <div class="mock-row"><span>كروت شخصية — 5 نسخ</span><span class="badge badge-green">جاهز للاستلام</span></div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-line w80"></div>
+                <div class="mock-line w60" style="margin-bottom:0;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card"><span class="check">✓</span> تم حفظ الملف في المكتبة</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>كل اللي المطبعة محتاجاه</h2>
+          <p>من استلام الملف لحد تسليم الطلب — بدون خطوات يدوية ولا حسابات على الورق.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+            <h3>طباعة وتوجيه ذكي</h3>
+            <p>أضف عدة ملفات ووجّه كل ملف لطابعة مختلفة، مع أوضاع توزيع تلقائي وطباعة متوازية للكتب الكبيرة.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg></div>
+            <h3>متابعة لحظية للنسخ</h3>
+            <p>شاهد عدد النسخ المطبوعة لحظة بلحظة عبر SNMP و IPP، مع تنبيهات الحبر والطابعات غير المتصلة.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2.5z"/><path d="M8 7h7"/><path d="M8 11h7"/></svg></div>
+            <h3>مكتبة دائمة وإعدادات محفوظة</h3>
+            <p>احفظ الملفات بإعدادات طباعتها واستدعها بضغطة واحدة، مع مجلدات مراقبة تلقائية ومهام مجدولة.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
+            <h3>معاينة PDF ومحرر طبقات</h3>
+            <p>اعرض صفحات الـPDF قبل الطباعة، احذف العلامات المائية والطبقات الزائدة، وأضف علامة مائية خاصة بك.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+            <h3>تقارير وإيرادات</h3>
+            <p>تابع إيراد اليوم والشهر والطلبات السابقة، وصدّر التقارير بصيغة CSV أو HTML جاهزة للمراجعة.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>ترخيص مرتبط بجهازك</h3>
+            <p>كود تفعيل موقّع رقمياً لكل جهاز، مع تجربة مجانية 7 أيام كاملة قبل الاشتراك.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="steps-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>التثبيت والتفعيل في 3 خطوات</h2>
+          <p>حمّل البرنامج، جرّبه مجاناً 7 أيام، وفعّله في دقيقة بعد التحويل.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>حمّل وشغّل البرنامج</h3>
+            <p>اضغط زر التحميل وشغّل ملف التثبيت على Windows 10 أو 11 (64-bit). التجربة المجانية تبدأ فوراً لمدة 168 ساعة.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>حوّل قيمة الباقة</h3>
+            <p>اختر الباقة المناسبة داخل البرنامج وحوّل عبر InstaPay على الرقم الموضح في نافذة الاشتراك.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>ابعت البصمة واستلم الكود</h3>
+            <p>انسخ بصمة الجهاز ورسالة الطلب وأرسلهما مع صورة التحويل على <a class="inline" id="whatsappLink" href="https://wa.me/201157420362" target="_blank" rel="noopener">واتساب</a>، وهتستلم كود التفعيل MP1 فوراً.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="cta-card">
+          <h2>جاهز تشغّل مطبعتك بنظام واحد؟</h2>
+          <p>حمّل أحدث إصدار من MersalPrint الآن، واستفد بتجربة مجانية كاملة لمدة 7 أيام.</p>
+          <div class="cta-actions">
+            <a class="btn-download" id="downloadBtnBottom" href="https://github.com/OmarMuhammmed/mersalprint-download/releases/latest/download/MersalPrint-Setup.exe">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              تحميل MersalPrint للويندوز
+            </a>
+            <a class="btn-outline" id="whatsappCta" href="https://wa.me/201157420362" target="_blank" rel="noopener">تواصل على واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> MersalPrint — جميع الحقوق محفوظة.</span>
+      <span><a href="https://github.com/OmarMuhammmed/mersalprint-download/releases" target="_blank" rel="noopener">سجل الإصدارات</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const REPO = "OmarMuhammmed/mersalprint-download";
+    const STABLE_ASSET = "MersalPrint-Setup.exe";
+    const FALLBACK_URL = `https://github.com/${REPO}/releases/latest/download/${STABLE_ASSET}`;
+
+    function formatSize(bytes) {
+      if (!bytes && bytes !== 0) return "—";
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? mb.toFixed(1) + " ميجابايت" : Math.max(1, Math.round(bytes / 1024)) + " كيلوبايت";
+    }
+
+    async function loadLatestRelease() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const asset = (data.assets || []).find((a) => a.name === STABLE_ASSET) || (data.assets || [])[0];
+        const tag = (data.tag_name || "").replace(/^v/, "");
+        if (tag) document.getElementById("latestVersion").textContent = tag;
+        if (asset) {
+          document.getElementById("latestSize").textContent = formatSize(asset.size);
+          const url = asset.browser_download_url || FALLBACK_URL;
+          document.getElementById("downloadBtn").href = url;
+          document.getElementById("downloadBtnBottom").href = url;
+        }
+      } catch (_) {
+        // Keep the stable latest-download fallback link.
+      }
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    loadLatestRelease();
+  </script>
+</body>
+</html>
